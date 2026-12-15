@@ -75,6 +75,8 @@ Fashion brands pay GST on fabric, job work (stitching and embroidery), packaging
 
 Since the rate cuts, some clothing businesses pay more GST on inputs than they collect on 5% sales. If that's you, ask your CA about the refund route for an inverted duty structure.
 
+> **Try it:** in our free [GST invoice generator](/gst-invoice-generator/), choose "5% / 18% by price" as the GST rate and it applies the ₹2,500 rule to each piece, including the grey zone above.
+
 ## Checklist for clothing sellers
 
 - [ ] HSN codes set on every product (chapter 61 or 62 for garments)

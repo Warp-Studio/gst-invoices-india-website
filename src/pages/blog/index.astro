@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import AppCta from '../../components/AppCta.astro';
 import PostCard from '../../components/PostCard.astro';
+import FreeTools from '../../components/FreeTools.astro';
 import { site } from '../../data/site';
 import { categories, categoryIds } from '../../data/blog';
 import { getPosts, postUrl } from '../../lib/blog';
@@ -91,7 +92,9 @@ const jsonLd = {
     ))
   }
 
-  <section class="section">
+  <FreeTools />
+
+  <section class="section section-tint">
     <div class="container">
       <AppCta
         title="Let the app do the GST maths"

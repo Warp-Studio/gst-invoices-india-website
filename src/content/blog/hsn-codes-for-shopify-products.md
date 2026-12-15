@@ -89,6 +89,8 @@ In GST Invoices India you set an HSN code and GST rate:
 
 You can bulk update codes and rates across products, and set a lower rate below a price threshold for categories like clothing.
 
+For a one-off invoice outside Shopify, the free [GST invoice generator](/gst-invoice-generator/) takes an HSN code on each line and builds the HSN summary for you.
+
 ## Common mistakes
 
 - **One code for everything.** A store selling mugs, candles and cushion covers needs three different codes.

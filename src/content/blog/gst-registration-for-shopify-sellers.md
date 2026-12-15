@@ -99,6 +99,7 @@ If the officer has no questions, approval usually comes within a couple of weeks
 2. **Start an invoice series** for the financial year, such as `INV/26-27/0001`.
 3. **Learn the CGST, SGST and IGST split** so you charge the right tax for each order: see [CGST, SGST and IGST explained](/blog/cgst-sgst-igst-explained/).
 4. **Put the return dates in your calendar**: the 11th and the 20th of every month.
+5. **Make your first invoice.** For one-off sales, our free [GST invoice generator](/gst-invoice-generator/) makes a compliant GST bill in your browser. For every Shopify order, the app does it automatically.
 
 ## Quick checklist
 

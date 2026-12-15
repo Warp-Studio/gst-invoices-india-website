@@ -79,7 +79,7 @@ If your annual turnover has crossed **₹5 crore** in any year since 2017-18, B2
 
 ## Quotes for business buyers
 
-Business buyers often want a quote before they order. A **GST estimate** shows the price, GST rate and tax split upfront, so their accounts team can approve it. Once they confirm, turn it into an order and a GST invoice.
+Business buyers often want a quote before they order. A **GST estimate** shows the price, GST rate and tax split upfront, so their accounts team can approve it. Once they confirm, turn it into an order and a GST invoice. For a quick one-off B2B invoice outside Shopify, the free [GST invoice generator](/gst-invoice-generator/) validates the buyer's GSTIN and fills in their state.
 
 ## Checklist
 
