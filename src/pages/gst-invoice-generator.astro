@@ -212,11 +212,11 @@ const faqJsonLd = {
               <label for="inv-date">Invoice date</label>
               <input class="input" id="inv-date" type="date" />
             </div>
-            <div class="field">
+            <div class="field span-2">
               <label for="inv-ref">Order or PO number <span class="opt">optional</span></label>
               <input class="input" id="inv-ref" />
             </div>
-            <div class="field">
+            <div class="field span-2">
               <span class="label" id="mode-label">Prices you’ll enter</span>
               <div class="segmented" role="radiogroup" aria-labelledby="mode-label">
                 <input type="radio" name="pricemode" id="mode-exclusive" value="exclusive" checked data-save />
@@ -319,7 +319,7 @@ const faqJsonLd = {
             <div class="field">
               <label for="ship-rate">GST on shipping</label>
               <select class="input" id="ship-rate" data-save>
-                <option value="max">Same as the highest item rate</option>
+                <option value="max">Highest item rate</option>
                 {rates.map((r) => <option value={r}>{r}%</option>)}
               </select>
             </div>
@@ -499,8 +499,8 @@ const faqJsonLd = {
         </table>
       </div>
       <p class="more-reading">
-        New to GST invoices? Read <a href="/blog/gst-invoice-format/">what a GST invoice must include</a>,
-        <a href="/blog/cgst-sgst-igst-explained/">CGST, SGST and IGST explained</a> and
+        New to GST invoices? Read <a href="/blog/gst-invoice-format/">what a GST invoice must include</a>,{' '}
+        <a href="/blog/cgst-sgst-igst-explained/">CGST, SGST and IGST explained</a> and{' '}
         <a href="/blog/hsn-codes-for-shopify-products/">how to find HSN codes</a>.
       </p>
     </div>
@@ -1240,6 +1240,14 @@ const faqJsonLd = {
   .gen-form .field {
     gap: 6px;
     min-width: 0;
+    align-content: start;
+  }
+  .gen-form .segmented {
+    justify-self: start;
+  }
+  /* One height for text boxes, dropdowns and date pickers, so rows line up. */
+  .gen-form :global(.input:not(textarea)) {
+    height: 42px;
   }
   .gen-form :global(.field label),
   .gen-form .field .label {
@@ -1368,12 +1376,16 @@ const faqJsonLd = {
     flex: 1 1 150px;
   }
   .gen-form :global(.item .input) {
-    padding: 0.5em 0.6em;
+    padding: 0 0.6em;
     font-size: 0.875rem;
+    height: 36px;
+  }
+  .gen-form :global(.item label) {
+    white-space: nowrap;
   }
   .gen-form :global(.item .remove) {
     flex: none;
-    width: 34px;
+    width: 36px;
     height: 36px;
     display: grid;
     place-items: center;
