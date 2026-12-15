@@ -11,6 +11,8 @@ cta:
 
 Once you're registered for GST, every sale needs a **tax invoice**. A Shopify order confirmation isn't one: it's missing details the law requires. This post lists what a GST invoice must show, why each detail matters, and the mistakes we see most often.
 
+> Need an invoice right now? Our free [GST invoice generator](/gst-invoice-generator/) fills in every detail below and checks for the common mistakes as you type. Nothing is uploaded.
+
 ## The required details
 
 Rule 46 of the CGST Rules sets out what a tax invoice must contain. For a typical online order:
