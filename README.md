@@ -12,6 +12,9 @@ Built with [Astro](https://astro.build) as a fully static site: plain HTML and C
 | `/gst-calculator/` | Free GST calculator (add/remove GST, CGST/SGST/IGST split) |
 | `/gstin-checker/` | Free GSTIN validator (format, check digit, state, PAN) |
 | `/privacy/` | Privacy policy |
+| `/blog/` | GST guides for Shopify sellers, grouped by topic, with a "Start here" path |
+| `/blog/<post>/` | A blog post (from `src/content/blog/<post>.md`) |
+| `/blog/rss.xml` | RSS feed of the blog |
 
 ## Develop
 
@@ -35,6 +38,29 @@ Most facts live in one file, [`src/data/site.ts`](src/data/site.ts):
 Feature copy, FAQ and "how it works" steps are at the top of [`src/pages/index.astro`](src/pages/index.astro). Feature screenshots are in `src/assets/features/` (cropped from the App Store listing images).
 
 Every "Install" button links to the App Store with `utm_source=gstinvoicesindia.com` and a `utm_content` naming the button, so installs from this site show up in the Shopify Partner Dashboard traffic reports.
+
+## Writing blog posts
+
+Posts are Markdown files in [`src/content/blog/`](src/content/blog/). The file name becomes the URL (`gst-on-clothing.md` → `/blog/gst-on-clothing/`), so pick it for the search term people use. Read [`app_features.md`](app_features.md) first: it covers the audience, tone, and what the app can and can't do.
+
+Front matter (checked at build time by [`src/content.config.ts`](src/content.config.ts)):
+
+```yaml
+title: 'How to file GSTR-1 for a Shopify store: a step-by-step guide'
+description: Shown in Google results, 170 characters at most.
+pubDate: 2026-12-15
+updatedDate: 2027-04-01   # optional: set it when you re-check the facts
+category: returns         # basics | invoices | returns | input-tax-credit (labels in src/data/blog.ts)
+startHere: 5              # optional: position in the blog index's "Start here" list
+cta:                      # the install box at the end of the post
+  title: Your GSTR-1, worked out from your invoices
+  text: One or two sentences tying the post to the app feature it's about.
+draft: true               # optional: shown in `npm run dev`, left out of the build
+```
+
+Use `##` for sections (they make the "On this page" list), link other posts as `/blog/<post>/` with the trailing slash, and put tips or caveats in a `>` blockquote. Every post ends with a "not tax advice" note automatically.
+
+GST rules change often. When rates, thresholds or due dates change, search `src/content/blog/` for the old figure and update every post that uses it, with a new `updatedDate`.
 
 ## Deploy on Vercel
 
