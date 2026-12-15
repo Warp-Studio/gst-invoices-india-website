@@ -338,3 +338,26 @@ export function checkInvoice(c: CheckInput): Check[] {
 
   return out;
 }
+
+// ---------- UPI ----------
+
+/** A UPI ID (VPA) looks like name@bank: letters, digits, dots, hyphens and underscores before the @. */
+export function isValidUpiId(vpa: string) {
+  return /^[A-Za-z0-9._-]{2,256}@[A-Za-z][A-Za-z0-9.-]{1,64}$/.test(vpa.trim());
+}
+
+/**
+ * The link a UPI QR code holds. Any UPI app (GPay, PhonePe, Paytm, BHIM) opens it with the payee,
+ * amount and note filled in.
+ */
+export function upiPayUri(p: { vpa: string; name: string; amount: number; note?: string }) {
+  const params = [
+    ['pa', p.vpa.trim()],
+    ['pn', p.name.trim().slice(0, 50) || p.vpa.trim()],
+    ['am', p.amount.toFixed(2)],
+    ['cu', 'INR'],
+    ...(p.note ? [['tn', p.note.trim().slice(0, 50)]] : []),
+  ];
+  // The UPI ID goes in as-is: some apps don't read an encoded @ (%40), and its characters are URL-safe.
+  return `upi://pay?${params.map(([k, v]) => `${k}=${k === 'pa' ? v : encodeURIComponent(v)}`).join('&')}`;
+}

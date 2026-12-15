@@ -48,6 +48,10 @@ const faq = [
     a: 'Yes. Choose “Bill of supply” for exempt goods or if you’re in the composition scheme. For a customer outside India, set the place of supply to “Outside India (export)” and choose export under LUT (no IGST) or with payment of IGST.',
   },
   {
+    q: 'How does the UPI QR code work?',
+    a: 'Add your UPI ID and the invoice gets a QR code for the exact invoice amount, with the invoice number as the payment note. Your customer scans it with GPay, PhonePe, Paytm, BHIM or any other UPI app and the details are filled in for them. The code is made in your browser; the money goes straight to your UPI ID.',
+  },
+  {
     q: 'Does it make e-invoices with an IRN?',
     a: 'No. E-invoicing applies to B2B invoices of businesses with turnover above ₹5 crore, and needs the government’s e-invoice portal. Most small businesses don’t need it.',
   },
@@ -308,8 +312,13 @@ const faqJsonLd = {
             </div>
             <div class="field span-2">
               <label for="upi">UPI ID</label>
-              <input class="input mono" id="upi" data-save placeholder="yourbusiness@upi" />
+              <input class="input mono" id="upi" data-save placeholder="yourbusiness@okhdfcbank" />
+              <span class="field-note" data-note="upi"></span>
             </div>
+            <label class="check span-2">
+              <input type="checkbox" id="show-upi-qr" checked data-save />
+              <span>Print a UPI QR code for the invoice amount, so customers can scan and pay with any UPI app</span>
+            </label>
             <div class="field span-2">
               <label for="notes">Terms or notes</label>
               <textarea class="input" id="notes" data-save rows="2" placeholder="Goods once sold can be returned within 7 days of delivery."></textarea>
@@ -381,6 +390,7 @@ const faqJsonLd = {
         <li><strong>Amount in words</strong> in lakh and crore, and rounding off</li>
         <li><strong>B2B invoices</strong> with the buyer’s GSTIN validated and the state picked up from it</li>
         <li><strong>Bill-to and ship-to</strong> addresses, exports under LUT, bills of supply and reverse charge</li>
+        <li><strong>UPI QR code</strong> for the exact invoice amount, so customers can scan and pay</li>
         <li><strong>Original, duplicate and triplicate</strong> copies in one PDF</li>
         <li><strong>Rule 46 checks</strong>: invoice number format, ₹50,000 B2C details, HSN digits and more</li>
       </ul>
@@ -461,13 +471,16 @@ const faqJsonLd = {
 </Base>
 
 <script>
+  import qrcode from 'qrcode-generator';
   import { checkGstin, normalizeGstin, stateCodes } from '../lib/gst';
   import {
     amountInWords,
     checkInvoice,
     computeInvoice,
     financialYear,
+    isValidUpiId,
     nextInvoiceNumber,
+    upiPayUri,
     type InvoiceInput,
     type InvoiceResult,
     type LineInput,
@@ -680,6 +693,26 @@ const faqJsonLd = {
     return g;
   }
 
+  function upiQr(res: InvoiceResult) {
+    const vpa = val('upi').trim();
+    if (!($('show-upi-qr') as HTMLInputElement).checked || !isValidUpiId(vpa) || res.grandTotal <= 0) return '';
+    const number = val('inv-number').trim();
+    const uri = upiPayUri({
+      vpa,
+      name: val('s-name') || val('bank-holder'),
+      amount: res.grandTotal,
+      note: number ? `Invoice ${number}` : undefined,
+    });
+    const qr = qrcode(0, 'M');
+    qr.addData(uri);
+    qr.make();
+    const svg = qr.createSvgTag({ cellSize: 3, margin: 0, scalable: true });
+    return `<div class="inv-upi">
+        <div class="inv-qr" role="img" aria-label="UPI QR code">${svg}</div>
+        <p><strong>Scan to pay ₹${fmt(res.grandTotal)}</strong><br />with any UPI app<br /><span class="mono">${esc(vpa)}</span></p>
+      </div>`;
+  }
+
   function renderInvoice(input: InvoiceInput, res: InvoiceResult, copyLabel: string) {
     const isTax = input.docType === 'tax';
     const inclusive = input.priceMode === 'inclusive';
@@ -832,6 +865,7 @@ const faqJsonLd = {
 
       <footer class="inv-foot">
         <div>
+          ${upiQr(res)}
           ${bank.length ? `<h4>Payment details</h4><p>${bank.join('<br />')}</p>` : ''}
           ${val('notes').trim() ? `<h4>Terms and notes</h4><p>${lines(val('notes'))}</p>` : ''}
         </div>
@@ -865,6 +899,10 @@ const faqJsonLd = {
   let current: { input: InvoiceInput; res: InvoiceResult } | null = null;
 
   function update() {
+    const upiNote = form.querySelector<HTMLElement>('[data-note="upi"]')!;
+    const vpa = val('upi').trim();
+    upiNote.className = vpa && !isValidUpiId(vpa) ? 'field-note bad' : 'field-note';
+    upiNote.textContent = vpa && !isValidUpiId(vpa) ? 'A UPI ID looks like name@bank, for example greenbud@okhdfcbank.' : '';
     const sellerG = gstinNote('s-gstin');
     const buyerG = gstinNote('b-gstin');
     // Fill states from valid GSTINs when they're not chosen yet.
@@ -987,6 +1025,7 @@ const faqJsonLd = {
       set('s-email', 'hello@greenbud.example');
       set('notes', 'Returns accepted within 7 days of delivery.');
     }
+    if (!val('upi')) set('upi', 'greenbud@okhdfcbank');
     clearInvoice();
     itemsEl.innerHTML = '';
     form.querySelector<HTMLInputElement>('#mode-inclusive')!.checked = true;
@@ -1550,6 +1589,26 @@ const faqJsonLd = {
     margin-top: 18px;
     padding-top: 14px;
     border-top: 1px solid #e4e2ef;
+  }
+  .inv-upi {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+  .inv-qr {
+    width: 92px;
+    height: 92px;
+    flex: none;
+    padding: 4px;
+    border: 1px solid #e4e2ef;
+    border-radius: 4px;
+    background: #fff;
+  }
+  .inv-qr svg {
+    display: block;
+    width: 100%;
+    height: 100%;
   }
   .inv-foot h4 + p {
     margin-bottom: 10px;
