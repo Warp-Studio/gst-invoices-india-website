@@ -89,22 +89,30 @@ const jsonLd = {
     </header>
 
     <div class="container post-layout">
-      {
-        toc.length > 2 && (
-          <aside class="toc" aria-label="On this page">
-            <details open>
-              <summary>On this page</summary>
-              <ol>
-                {toc.map((h) => (
-                  <li>
-                    <a href={`#${h.slug}`}>{h.text}</a>
-                  </li>
-                ))}
-              </ol>
-            </details>
-          </aside>
-        )
-      }
+      <aside class="side">
+        {
+          toc.length > 2 && (
+            <nav class="toc" aria-label="On this page">
+              <details open>
+                <summary>On this page</summary>
+                <ol>
+                  {toc.map((h) => (
+                    <li>
+                      <a href={`#${h.slug}`}>{h.text}</a>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            </nav>
+          )
+        }
+        <a class="side-promo" href="/gst-invoice-generator/">
+          <span class="side-promo-tag">Free tool</span>
+          <strong>GST invoice generator</strong>
+          <span>Make a GST bill in your browser and download the PDF. No sign-up.</span>
+          <span class="side-promo-cta">Create an invoice →</span>
+        </a>
+      </aside>
 
       <div class="post-main">
         <div class="prose">
@@ -197,15 +205,47 @@ const jsonLd = {
     padding-block: clamp(40px, 6vw, 64px) clamp(56px, 8vw, 96px);
   }
 
-  .post-layout:not(:has(.toc)) {
-    grid-template-columns: minmax(0, 760px);
-  }
-
-  .toc {
+  .side {
     position: sticky;
     top: 92px;
     align-self: start;
+    display: grid;
+    gap: 28px;
+  }
+
+  .toc {
     font-size: 0.9375rem;
+  }
+
+  .side-promo {
+    display: grid;
+    gap: 6px;
+    padding: 18px;
+    border-radius: var(--radius);
+    background: var(--violet-soft);
+    border: 1px solid #d9d4fb;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+  .side-promo:hover {
+    border-color: var(--violet);
+  }
+  .side-promo strong {
+    color: var(--ink);
+    font-size: 1rem;
+  }
+  .side-promo-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--violet);
+  }
+  .side-promo-cta {
+    font-weight: 700;
+    color: var(--violet);
   }
   .toc summary {
     font-size: 0.8125rem;
@@ -359,13 +399,20 @@ const jsonLd = {
   }
 
   @media (max-width: 1080px) {
-    .post-layout,
-    .post-layout:not(:has(.toc)) {
+    .post-layout {
       grid-template-columns: minmax(0, 760px);
       gap: 32px;
     }
-    .toc {
+    .side {
       position: static;
+    }
+    .side-promo {
+      display: none;
+    }
+    .side:not(:has(.toc)) {
+      display: none;
+    }
+    .toc {
       padding: 18px 20px;
       border: 1px solid var(--line);
       border-radius: var(--radius);

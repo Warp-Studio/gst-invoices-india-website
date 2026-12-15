@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import AppCta from '../components/AppCta.astro';
+import FreeTools from '../components/FreeTools.astro';
 import Icon from '../components/Icon.astro';
 import { stateCodes, panHolderTypes } from '../lib/gst';
 
@@ -138,6 +139,7 @@ const parts = [
       />
     </div>
   </section>
+  <FreeTools exclude="/gstin-checker/" title="More free GST tools" tinted />
 </Base>
 
 <script>

@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import AppCta from '../components/AppCta.astro';
+import FreeTools from '../components/FreeTools.astro';
 import { calculateGst } from '../lib/gst';
 
 const rates = [3, 5, 12, 18, 28, 40];
@@ -146,6 +147,7 @@ const inr = new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR' 
       />
     </div>
   </section>
+  <FreeTools exclude="/gst-calculator/" title="More free GST tools" tinted />
 </Base>
 
 <script>

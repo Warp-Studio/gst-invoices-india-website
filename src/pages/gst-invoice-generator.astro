@@ -29,7 +29,27 @@ const units = [
 const faq = [
   {
     q: 'Is this GST invoice generator really free?',
-    a: 'Yes. Make as many invoices as you like and download them as PDFs. There’s no sign-up and no watermark.',
+    a: 'Yes, completely. Make as many GST invoices as you like and download them as PDFs: no sign-up, no limit on invoices, no trial. A small “made with” line at the bottom can be switched off.',
+  },
+  {
+    q: 'What is the GST invoice format?',
+    a: 'Rule 46 of the CGST Rules sets out what a GST tax invoice must show: your name, address and GSTIN; a unique invoice number (up to 16 characters) and date; the customer’s name and address, and GSTIN if they are registered; the place of supply; each item’s description, HSN or SAC code, quantity, value, discount and taxable value; the GST rate and amount as CGST + SGST or IGST; whether reverse charge applies; and a signature. This generator lays all of that out for you.',
+  },
+  {
+    q: 'Can I make a GST bill without a GSTIN?',
+    a: 'Not a tax invoice. Only GST-registered businesses can charge GST, so a tax invoice needs your GSTIN. If you aren’t registered yet, you issue an ordinary bill without GST. Our guide on whether you need GST registration explains when you must register.',
+  },
+  {
+    q: 'Can I make invoices for services, not just products?',
+    a: 'Yes. Enter the SAC code (service codes start with 99) where the HSN code goes, choose a unit such as “Other” or “Nos”, and the GST is worked out the same way. Freelancers, agencies and consultants use it this way.',
+  },
+  {
+    q: 'Does it work on a phone?',
+    a: 'Yes. The generator works in any modern browser on a phone, tablet or computer. On a phone, “Download PDF” opens the share or print sheet, where you can save the PDF or send it on WhatsApp.',
+  },
+  {
+    q: 'Why use this instead of a GST invoice template in Excel or Word?',
+    a: 'A template only gives you the layout: you still have to work out CGST, SGST or IGST, back GST out of inclusive prices, total the HSN summary and write the amount in words yourself. This generator does all of that, and checks for the mistakes that make an invoice non-compliant.',
   },
   {
     q: 'Is my data saved or uploaded anywhere?',
@@ -63,10 +83,27 @@ const faqJsonLd = {
     {
       '@type': 'WebApplication',
       name: 'Free GST Invoice Generator',
+      alternateName: ['GST bill generator', 'GST invoice maker', 'Online GST bill maker'],
       url: 'https://gstinvoicesindia.com/gst-invoice-generator/',
+      description:
+        'Create GST-compliant tax invoices and GST bills online and download them as PDFs. Free, unlimited, no sign-up.',
       applicationCategory: 'BusinessApplication',
       operatingSystem: 'Any (runs in the browser)',
+      browserRequirements: 'Requires JavaScript',
+      isAccessibleForFree: true,
+      inLanguage: 'en-IN',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+      featureList: [
+        'Automatic CGST, SGST and IGST split by place of supply',
+        'Prices before or including GST',
+        'HSN and SAC codes with HSN summary',
+        'Amount in words in lakh and crore',
+        'UPI QR code for the invoice amount',
+        'B2B invoices with GSTIN validation',
+        'Bill of supply and export invoices under LUT',
+        'Original, duplicate and triplicate copies in one PDF',
+      ],
+      publisher: { '@type': 'Organization', name: 'Warp Studio', url: 'https://www.warpstudio.io' },
     },
     {
       '@type': 'FAQPage',
@@ -81,15 +118,22 @@ const faqJsonLd = {
 ---
 
 <Base
-  title="Free GST Invoice Generator: Make a GST Invoice Online and Download PDF | GST Invoices India"
-  description="Make a GST-compliant tax invoice online for free and download it as a PDF. CGST, SGST and IGST worked out for you, HSN summary, amount in words and compliance checks. No sign-up; nothing is uploaded."
+  title="Free GST Invoice Generator: Create GST Bills Online (PDF), No Sign-up"
+  description="Free GST invoice generator: create a GST bill online and download the PDF. Auto CGST, SGST and IGST, HSN summary, UPI QR. Unlimited, no sign-up."
   jsonLd={faqJsonLd}
 >
   <PageHero
     eyebrow="Free tool"
-    title="GST Invoice Generator"
-    lede="Make a GST-compliant tax invoice in your browser and download it as a PDF. CGST, SGST or IGST is worked out for you, and every rule-46 detail is checked as you type. Nothing is uploaded."
-  />
+    title="Free GST Invoice Generator"
+    lede="Create a GST invoice (GST bill) online and download it as a PDF in minutes. CGST, SGST or IGST is worked out for you, and every detail the GST rules ask for is checked as you type. Free and unlimited, no sign-up, and nothing you type leaves your browser."
+  >
+    <ul class="hero-points">
+      <li><Icon name="check" size={16} /> 100% free, unlimited invoices</li>
+      <li><Icon name="check" size={16} /> No sign-up or login</li>
+      <li><Icon name="check" size={16} /> PDF download with UPI QR</li>
+      <li><Icon name="check" size={16} /> Private: stays in your browser</li>
+    </ul>
+  </PageHero>
 
   <section class="section tool-section">
     <div class="container gen">
@@ -287,6 +331,10 @@ const faqJsonLd = {
               <input type="checkbox" id="show-hsn" checked data-save />
               <span>Show HSN summary</span>
             </label>
+            <label class="check span-2">
+              <input type="checkbox" id="show-credit" checked data-save />
+              <span>Show a small “made with gstinvoicesindia.com” line at the bottom (thank you!)</span>
+            </label>
           </div>
         </fieldset>
 
@@ -374,6 +422,33 @@ const faqJsonLd = {
     </div>
   </section>
 
+  <section class="section">
+    <div class="container explain">
+      <div class="section-head">
+        <span class="eyebrow">How it works</span>
+        <h2>How to create a GST invoice online</h2>
+      </div>
+      <ol class="steps">
+        <li>
+          <strong>Add your business details</strong>
+          <span>Name, address, state and GSTIN. Tick “Remember” and they’re filled in next time.</span>
+        </li>
+        <li>
+          <strong>Add your customer</strong>
+          <span>For a B2B invoice, enter their GSTIN; the state fills in from it. The place of supply decides CGST + SGST or IGST.</span>
+        </li>
+        <li>
+          <strong>Add items with HSN codes and GST rates</strong>
+          <span>Enter prices before or including GST, with any discount. Taxes and totals update as you type.</span>
+        </li>
+        <li>
+          <strong>Download the PDF</strong>
+          <span>Fix anything the checks flag, then click “Download PDF” and choose “Save as PDF”. Send it by email or WhatsApp.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
   <section class="section section-tint">
     <div class="container explain">
       <div class="section-head">
@@ -394,11 +469,70 @@ const faqJsonLd = {
         <li><strong>Original, duplicate and triplicate</strong> copies in one PDF</li>
         <li><strong>Rule 46 checks</strong>: invoice number format, ₹50,000 B2C details, HSN digits and more</li>
       </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container explain">
+      <div class="section-head">
+        <span class="eyebrow">GST invoice format</span>
+        <h2>What goes on a GST invoice</h2>
+        <p class="lede">
+          Every invoice this generator makes follows the GST invoice format in Rule 46 of the CGST Rules. Here’s what
+          each part is for.
+        </p>
+      </div>
+      <div class="format-table">
+        <table>
+          <thead><tr><th>Part of the invoice</th><th>What it shows</th></tr></thead>
+          <tbody>
+            <tr><td>Supplier</td><td>Your name, address, GSTIN and state</td></tr>
+            <tr><td>Invoice number and date</td><td>A unique number for the financial year, up to 16 characters, and the date of issue</td></tr>
+            <tr><td>Bill to and ship to</td><td>The customer’s name and address, with their GSTIN on B2B invoices, and the delivery address if different</td></tr>
+            <tr><td>Place of supply</td><td>The state the goods go to. It decides CGST + SGST or IGST</td></tr>
+            <tr><td>Items</td><td>Description, HSN or SAC code, quantity, unit, price, discount and taxable value</td></tr>
+            <tr><td>Tax</td><td>GST rate and amount, split into CGST + SGST (or UTGST), or IGST</td></tr>
+            <tr><td>Totals</td><td>Invoice total in figures and in words, with any round-off</td></tr>
+            <tr><td>Reverse charge</td><td>Whether the customer pays the GST instead of you (usually no)</td></tr>
+            <tr><td>Signature</td><td>Your signature or that of an authorised signatory</td></tr>
+          </tbody>
+        </table>
+      </div>
       <p class="more-reading">
         New to GST invoices? Read <a href="/blog/gst-invoice-format/">what a GST invoice must include</a>,
         <a href="/blog/cgst-sgst-igst-explained/">CGST, SGST and IGST explained</a> and
         <a href="/blog/hsn-codes-for-shopify-products/">how to find HSN codes</a>.
       </p>
+    </div>
+  </section>
+
+  <section class="section section-tint">
+    <div class="container explain">
+      <div class="section-head">
+        <span class="eyebrow">Who it’s for</span>
+        <h2>A free GST billing tool for small businesses</h2>
+      </div>
+      <div class="who-grid">
+        <div class="card">
+          <h3>Shops and home businesses</h3>
+          <p>Make a proper GST bill for a walk-in or regular customer without billing software.</p>
+        </div>
+        <div class="card">
+          <h3>Instagram and WhatsApp sellers</h3>
+          <p>Invoice orders you take in chats, with a UPI QR code so customers can pay from the invoice.</p>
+        </div>
+        <div class="card">
+          <h3>Freelancers and agencies</h3>
+          <p>Bill services with SAC codes, and add your bank details and terms.</p>
+        </div>
+        <div class="card">
+          <h3>Online stores</h3>
+          <p>
+            Invoice one-off orders by hand. On Shopify, <a href="/">our app</a> makes the GST invoice for every order
+            automatically.
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -875,7 +1009,7 @@ const faqJsonLd = {
           <p><strong>${esc(val('signatory')) || 'Authorised signatory'}</strong>${val('signatory') ? '<br />Authorised signatory' : ''}</p>
         </div>
       </footer>
-      <p class="inv-credit">Made with the free GST invoice generator at gstinvoicesindia.com</p>
+      ${($('show-credit') as HTMLInputElement).checked ? '<p class="inv-credit">Made with the free GST invoice generator at gstinvoicesindia.com</p>' : ''}
     </article>`;
   }
 
@@ -1371,6 +1505,104 @@ const faqJsonLd = {
     grid-template-columns: 1fr 1fr;
     gap: 12px 32px;
   }
+  .hero-points {
+    list-style: none;
+    margin: 24px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 0.9375rem;
+  }
+  .hero-points li {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .hero-points :global(svg) {
+    color: var(--success);
+  }
+  .steps {
+    list-style: none;
+    counter-reset: step;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .steps li {
+    counter-increment: step;
+    display: grid;
+    gap: 6px;
+    align-content: start;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+  }
+  .steps li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    margin-bottom: 6px;
+    border-radius: 50%;
+    background: var(--violet-soft);
+    color: var(--violet);
+    font-weight: 800;
+  }
+  .steps strong {
+    color: var(--ink);
+  }
+  .steps span {
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+  .format-table {
+    overflow-x: auto;
+  }
+  .format-table table {
+    width: 100%;
+    max-width: 880px;
+    border-collapse: collapse;
+  }
+  .format-table th,
+  .format-table td {
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
+  }
+  .format-table th {
+    background: var(--lavender);
+    color: var(--ink);
+  }
+  .format-table td:first-child {
+    font-weight: 700;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .who-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+  }
+  .who-grid .card {
+    padding: 22px;
+    display: grid;
+    gap: 8px;
+    align-content: start;
+  }
+  .who-grid h3 {
+    font-size: 1.125rem;
+    letter-spacing: -0.01em;
+  }
+  .who-grid p {
+    font-size: 0.9375rem;
+  }
   .more-reading {
     margin-top: 28px;
   }
@@ -1396,6 +1628,10 @@ const faqJsonLd = {
   }
 
   @media (max-width: 1080px) {
+    .steps,
+    .who-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
     .gen {
       grid-template-columns: minmax(0, 1fr);
     }
@@ -1404,6 +1640,8 @@ const faqJsonLd = {
     }
   }
   @media (max-width: 640px) {
+    .steps,
+    .who-grid,
     .grid-2,
     .handles {
       grid-template-columns: 1fr;

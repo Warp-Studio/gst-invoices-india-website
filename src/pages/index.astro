@@ -5,6 +5,7 @@ import Icon from '../components/Icon.astro';
 import Stars from '../components/Stars.astro';
 import InvoiceMock from '../components/InvoiceMock.astro';
 import { site, plans, reviews, installUrl } from '../data/site';
+import FreeTools from '../components/FreeTools.astro';
 
 import imgCompliance from '../assets/features/gst-compliance.png';
 import imgAutoSend from '../assets/features/auto-send.png';
@@ -475,6 +476,8 @@ const money = (n: number) => (Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`
       </div>
     </div>
   </section>
+
+  <FreeTools title="Free GST tools for every business" tinted />
 
   <!-- Final CTA -->
   <section class="cta">

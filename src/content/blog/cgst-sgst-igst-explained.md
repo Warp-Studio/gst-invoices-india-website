@@ -57,7 +57,7 @@ For the ₹1,180 lamp at 18%: ₹1,180 ÷ 1.18 = ₹1,000. The GST is ₹1,180 �
 
 For a ₹1,050 kurta at 5%: ₹1,050 ÷ 1.05 = ₹1,000, so GST is ₹50. Within your state that's ₹25 CGST + ₹25 SGST. To another state it's ₹50 IGST.
 
-Our free [GST calculator](/gst-calculator/) does this for any price and rate.
+Our free [GST calculator](/gst-calculator/) does this for any price and rate, and the free [GST invoice generator](/gst-invoice-generator/) does it line by line on a whole invoice, picking CGST + SGST or IGST from the customer's state.
 
 ## Orders with several products
 
