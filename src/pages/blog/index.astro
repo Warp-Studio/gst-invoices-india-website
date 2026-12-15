@@ -1,0 +1,187 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import AppCta from '../../components/AppCta.astro';
+import PostCard from '../../components/PostCard.astro';
+import { site } from '../../data/site';
+import { categories, categoryIds } from '../../data/blog';
+import { getPosts, postUrl } from '../../lib/blog';
+
+const posts = await getPosts();
+const startHere = posts
+  .filter((p) => p.data.startHere !== undefined)
+  .sort((a, b) => a.data.startHere! - b.data.startHere!);
+const byCategory = categoryIds
+  .map((id) => ({ id, ...categories[id], posts: posts.filter((p) => p.data.category === id) }))
+  .filter((c) => c.posts.length > 0);
+
+const title = 'GST Blog for Shopify Sellers: Invoices, Returns and Input Tax Credit';
+const description =
+  'Plain-English guides to GST for Indian Shopify stores and first-time business owners: registration, GST invoices, HSN codes, GSTR-1, GSTR-3B and input tax credit, with worked examples.';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Blog',
+  name: `${site.name} blog`,
+  url: `${site.url}/blog/`,
+  description,
+  publisher: { '@type': 'Organization', name: site.company.name, url: site.company.url },
+  blogPost: posts.map((p) => ({
+    '@type': 'BlogPosting',
+    headline: p.data.title,
+    url: `${site.url}${postUrl(p)}`,
+    datePublished: p.data.pubDate.toISOString(),
+  })),
+};
+---
+
+<Base title={`${title} | ${site.name}`} description={description} jsonLd={jsonLd}>
+  <PageHero
+    eyebrow="Blog"
+    title="GST, explained for online sellers"
+    lede="Plain-English guides for Indian Shopify stores and first-time business owners. Every post works through a real example in rupees, step by step."
+  >
+    <nav class="cat-chips" aria-label="Topics">
+      {byCategory.map((c) => <a href={`#${c.id}`}>{c.label}</a>)}
+    </nav>
+  </PageHero>
+
+  {
+    startHere.length > 0 && (
+      <section class="section start-here">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">New to GST?</span>
+            <h2>Start here</h2>
+            <p class="lede">Read these in order and you’ll know enough to register, invoice and file your first returns.</p>
+          </div>
+          <ol class="start-list">
+            {startHere.map((p, i) => (
+              <li>
+                <a href={postUrl(p)} class="card">
+                  <span class="start-num mono">{String(i + 1).padStart(2, '0')}</span>
+                  <span>
+                    <strong>{p.data.title}</strong>
+                    <span>{p.data.description}</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+    )
+  }
+
+  {
+    byCategory.map((c, i) => (
+      <section class:list={['section', 'cat-section', { 'section-tint': i % 2 === 0 }]} id={c.id}>
+        <div class="container">
+          <div class="section-head">
+            <h2>{c.label}</h2>
+            <p class="lede">{c.blurb}</p>
+          </div>
+          <div class="post-grid">
+            {c.posts.map((p) => (
+              <PostCard post={p} />
+            ))}
+          </div>
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section">
+    <div class="container">
+      <AppCta
+        title="Let the app do the GST maths"
+        text="GST Invoices India makes a GST invoice for every Shopify order, credit notes for refunds, and the numbers for your GSTR-1 and GSTR-3B. Free plan available."
+        placement="blog-index"
+      />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cat-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 28px;
+  }
+  .cat-chips a {
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-weight: 600;
+    font-size: 0.9375rem;
+    text-decoration: none;
+  }
+  .cat-chips a:hover {
+    border-color: var(--violet);
+    color: var(--violet);
+  }
+
+  .start-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+  .start-list a {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    height: 100%;
+    padding: 22px 24px;
+    text-decoration: none;
+    color: var(--text);
+    transition:
+      border-color 0.15s ease,
+      transform 0.15s ease;
+  }
+  .start-list a:hover {
+    border-color: var(--violet);
+    transform: translateY(-2px);
+  }
+  .start-num {
+    flex: none;
+    color: var(--violet);
+    font-weight: 700;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+  .start-list strong {
+    display: block;
+    color: var(--ink);
+    font-size: 1.0625rem;
+    line-height: 1.35;
+    margin-bottom: 6px;
+  }
+  .start-list a > span:last-child > span {
+    font-size: 0.9375rem;
+    color: var(--muted);
+  }
+
+  .post-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  @media (max-width: 960px) {
+    .post-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+  @media (max-width: 720px) {
+    .start-list,
+    .post-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

@@ -228,7 +228,7 @@ const money = (n: number) => (Number.isInteger(n) ? `$${n}` : `$${n.toFixed(2)}`
         </li>
         <li>
           <span class="trust-icon"><Icon name="checkCircle" size={22} /></span>
-          <div><strong>5.0 / 5 rating</strong><span>Every one of {site.rating.count} reviews is 5 stars</span></div>
+          <div><strong>{site.rating.value.toFixed(1)} / 5 rating</strong><span>{site.rating.fiveStar} of {site.rating.count} reviews are 5 stars</span></div>
         </li>
         <li>
           <span class="trust-icon"><Icon name="zap" size={22} /></span>
