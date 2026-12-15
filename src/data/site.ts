@@ -20,8 +20,9 @@ export const site = {
     location: 'Dharamshala, Himachal Pradesh, India',
   },
   rating: {
-    value: 5.0,
-    count: 21,
+    value: 4.9,
+    count: 52,
+    fiveStar: 50,
   },
   launched: 'September 2025',
 };
@@ -101,9 +102,16 @@ export type Review = {
   featured?: boolean;
 };
 
-// From the Shopify App Store, edited only for capitalization and punctuation.
-// All 21 reviews are 5 stars; rating-only reviews are not listed here.
+// From the Shopify App Store, edited only for capitalization and punctuation ("…" marks a trimmed quote).
+// 50 of the 52 reviews are 5 stars; the 4- and 3-star reviews are rating-only, as are others not listed here.
 export const reviews: Review[] = [
+  {
+    store: 'Antica Designs',
+    date: 'December 2026',
+    usage: '9 days using the app',
+    text: 'As a new startup navigating GST compliance and invoicing for the first time, GST Invoice India has been a game-changer for us! The app is extremely user-friendly and automates everything from GST-compliant invoice generation to email sharing. One standout feature is its ability to handle multiple products with different GST rates in a single invoice, something we struggled to find in other apps. The pricing is also among the best in India. What impressed us most was the exceptional customer support. The developer personally joined a Google Meet and walked us through every feature, making the entire experience seamless. Highly recommended, especially for new startups!',
+    featured: true,
+  },
   {
     store: 'Guilt & Class',
     date: 'June 2026',
@@ -112,10 +120,10 @@ export const reviews: Review[] = [
     featured: true,
   },
   {
-    store: 'PrernaForIAS.com',
-    date: 'March 2026',
-    usage: '19 days using the app',
-    text: 'Excellent app. Simple, elegant and has all the features. Much needed for India GST compliance. The only one of its kind with the right mix of free and paid features. Allows setting product level HSN and GST rates. Allocates GST into state/central/integrated based on the location. Invoices generated are perfect. Thanks!',
+    store: 'SOVAINE',
+    date: 'December 2026',
+    usage: '4 months using the app',
+    text: 'I’ve been using this app for my Shopify store, and it has made managing GST invoices so much easier. The customizable invoice templates are a great feature, and I especially like how easily it handles the 5% and 18% GST slabs, which is really helpful for clothing businesses selling products with different GST rates. Simple to use, saves time, and does exactly what you need.',
     featured: true,
   },
   {
@@ -123,13 +131,18 @@ export const reviews: Review[] = [
     date: 'December 2025',
     usage: '4 months using the app',
     text: '10/10 app. Been looking for good invoice app at reasonable price. Finally switched to this app and experience is smooth. Customer support is really helpful and listen to merchant feedback. Plans are well priced, not like other overpriced app. I highly recommend this app to try out.',
-    featured: true,
   },
   {
-    store: 'reMargam',
-    date: 'August 2026',
-    usage: 'About 1 month using the app',
-    text: 'We’ve had a great experience using this app. It takes care of GST invoicing automatically, and keeps all records well organized in one place. It’s simple to use, reliable, and has made managing our invoices much easier. Definitely a useful app for any business!',
+    store: 'House of Izabell',
+    date: 'September 2026',
+    usage: 'About 1 hour using the app',
+    text: '…What I really liked is that Shopify orders can be used directly to generate GST invoices. I also receive some orders through WhatsApp, and the option to prepare those orders in a CSV file and upload them makes the invoicing process much easier. Another feature I found very useful is the ability to bulk update GST rates and HSN codes for products instead of doing everything manually.',
+  },
+  {
+    store: 'Your Dream Shelf',
+    date: 'October 2026',
+    usage: 'About 2 months using the app',
+    text: 'Just the app we were looking for to generate GST invoices and reports for GST filing. The interface is very easy and smooth. Had some suggestions and they patiently listened to it and introduced them as well. Highly recommend to the small businesses!',
   },
   {
     store: 'Rude Clothing',
@@ -138,16 +151,22 @@ export const reviews: Review[] = [
     text: 'We have been using this app for 3 months and so far we are very much satisfied with the service overall. Even we are personally in touch with the founder and he is always there to solve the issues! Getting GSTR-1 reports is also really helpful.',
   },
   {
-    store: 'Goldvyns',
-    date: 'August 2026',
-    usage: '23 days using the app',
-    text: '…It will solve your invoice related issues. Easy to activate. Any doubts, send a message through WhatsApp, get quick response and issue resolved. Try it!',
+    store: 'The DailyKin',
+    date: 'November 2026',
+    usage: 'About 16 hours using the app',
+    text: 'Useful app, meets all the requirements for generating and managing GST invoices. Ran into an issue related to custom invoice number series. Arihant made sure our query is addressed with a proper resolution. Thanks for the prompt response helping us out on this.',
   },
   {
-    store: 'ADEL & VIDA',
-    date: 'July 2026',
-    usage: '6 days using the app',
-    text: 'This app is amazing! There’s no need to worry about GST—it automatically generates and sends invoices to customers while keeping all records organized for future reference.',
+    store: 'PureSilver.io',
+    date: 'October 2026',
+    usage: '6 months using the app',
+    text: 'If you are an Indian Shopify store owner and are looking for the best accounting app to create digital GST bills with excellent support and for your offline workflow with your CA, this is the best of all! Highly recommended!',
+  },
+  {
+    store: 'Next Mile',
+    date: 'October 2026',
+    usage: '15 days using the app',
+    text: 'Easy to use and does the job. The key thing that stands out is the support. The team is just a message away and answers all questions patiently. It gives you a sense of comfort that a human is just a message away.',
   },
   {
     store: 'The Wink Label',
@@ -156,15 +175,9 @@ export const reviews: Review[] = [
     text: 'This 5 star is more for the customer service than the app! The app is also amazing but the person behind it is even more impressive. Help is just a WhatsApp message away. Thanks!',
   },
   {
-    store: 'Fun Junction',
-    date: 'March 2026',
-    usage: 'About 6 hours using the app',
-    text: 'Best for Indian Shopify store, generates GST reports for easy accounting, sends invoice on mail to the customers, automatically calculates GST on the final amount.',
-  },
-  {
-    store: 'Root Labs',
-    date: 'July 2026',
-    usage: '7 days using the app',
-    text: 'It’s only been a few days of using the app but what I like the most is how helpful the founder is for any issues or confusions I face.',
+    store: 'Noshly Foods',
+    date: 'December 2026',
+    usage: 'About 22 hours using the app',
+    text: 'The team connected at midnight due to urgency from our side and spent around 2 hours to fulfill our requirement perfectly. That is really great! Thank you very much Arihant!',
   },
 ];
