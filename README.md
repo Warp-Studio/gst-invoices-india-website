@@ -2,7 +2,7 @@
 
 Marketing site for [GST Invoices India](https://apps.shopify.com/gst-invoice-india-1), the Shopify app by Warp Studio.
 
-Built with [Astro](https://astro.build) as a fully static site: plain HTML and CSS, with a little JavaScript only for the pricing toggle, mobile menu and the two free tools.
+Built with [Astro](https://astro.build) as a fully static site: plain HTML and CSS, with a little JavaScript only for the pricing toggle, mobile menu and the free tools.
 
 ## Pages
 
@@ -11,6 +11,7 @@ Built with [Astro](https://astro.build) as a fully static site: plain HTML and C
 | `/` | Landing page: hero, features, how it works, pricing, reviews, FAQ |
 | `/gst-calculator/` | Free GST calculator (add/remove GST, CGST/SGST/IGST split) |
 | `/gstin-checker/` | Free GSTIN validator (format, check digit, state, PAN) |
+| `/gst-invoice-generator/` | Free GST invoice generator: runs in the browser, prints to PDF, remembers business details in `localStorage` (logic in `src/lib/invoice.ts`) |
 | `/privacy/` | Privacy policy |
 | `/blog/` | GST guides for Shopify sellers, grouped by topic, with a "Start here" path |
 | `/blog/<post>/` | A blog post (from `src/content/blog/<post>.md`) |
